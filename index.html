@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Invoice – Millennium Home Visiting Nurses</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#29ABE2;--orange:#F7941D;--blue-dark:#1480B0;--blue-light:#E8F7FD;--orange-light:#FFF4E5;--border:#D6EEF9;--text:#1a1a2e;--muted:#6B7280}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;padding:24px;color:var(--text)}
+.toolbar{max-width:840px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.toolbar-title{font-size:16px;font-weight:700;color:var(--blue-dark)}
+.btn{padding:9px 18px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;border:1.5px solid #cdd6e0;background:#fff;color:var(--blue-dark);transition:background .15s;font-family:inherit}
+.btn:hover{background:#e8f0f9}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-dark)}
+.invoice{max-width:840px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 4px 28px rgba(0,0,0,0.09);overflow:hidden;border-top:5px solid var(--orange)}
+/* Header */
+.inv-header{padding:26px 36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--border)}
+.logo-side{display:flex;align-items:center;gap:14px}
+#logo-img{max-height:80px;max-width:200px;object-fit:contain;display:none}
+.logo-upload-label{cursor:pointer;border:1.5px dashed var(--blue);border-radius:8px;padding:10px 14px;font-size:11.5px;font-weight:600;color:var(--blue);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:90px;transition:background .15s}
+.logo-upload-label:hover{background:var(--blue-light)}
+.logo-upload-label span{font-size:22px;line-height:1}
+.inv-right{text-align:right}
+.inv-word{font-size:32px;font-weight:900;color:var(--blue);letter-spacing:3px}
+.inv-num{font-size:13px;color:var(--muted);margin-top:3px;letter-spacing:.5px}
+/* Meta + Bill */
+.meta-section{padding:22px 36px;background:var(--blue-light);border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.section-label{font-size:11px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;border-left:3px solid var(--orange);padding-left:8px}
+.field{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+input,textarea{border:1.5px solid #D1DCE8;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;color:var(--text);background:#fff;width:100%;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(41,171,226,.1)}
+input::placeholder,textarea::placeholder{color:#C0C8D0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Items */
+.items-section{padding:24px 36px}
+.items-head{display:grid;grid-template-columns:1fr 150px 40px;gap:10px;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+.items-head span{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.5px}
+.items-head span:nth-child(2){text-align:right}
+.item-row{display:grid;grid-template-columns:1fr 150px 40px;gap:10px;align-items:center;margin-bottom:8px}
+.item-row input[type=number]{text-align:right}
+.remove-btn{width:34px;height:34px;border-radius:6px;border:1.5px solid #fca5a5;background:#fff;color:#dc2626;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;font-family:inherit;transition:background .15s}
+.remove-btn:hover{background:#fef2f2}
+.remove-btn:disabled{opacity:.22;cursor:not-allowed;border-color:#ddd;color:#aaa}
+.add-btn{margin-top:12px;padding:8px 16px;background:none;border:1.5px dashed var(--blue);border-radius:7px;color:var(--blue);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:background .15s}
+.add-btn:hover{background:var(--blue-light)}
+.totals{display:flex;justify-content:flex-end;margin-top:20px}
+.totals-box{min-width:230px}
+.totals-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--muted)}
+.totals-total{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--orange-light);border-radius:8px;margin-top:8px;border:1.5px solid var(--orange)}
+.totals-total .lbl{font-weight:800;color:var(--orange);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.totals-total .amt{font-weight:800;color:var(--orange);font-size:22px}
+/* Notes */
+.notes-section{padding:4px 36px 26px}
+/* Footer */
+.inv-footer{background:var(--blue);padding:13px 36px;text-align:center;color:#fff;font-size:12px;letter-spacing:.2px}
+.inv-footer span{opacity:.9}
+/* Print */
+@media print{
+  body{background:#fff;padding:0}
+  .no-print{display:none!important}
+  .invoice{box-shadow:none;border-radius:0;max-width:100%;border-top:5px solid var(--orange)}
+  input,textarea{border:none!important;padding:2px 0!important;background:transparent!important;box-shadow:none!important}
+  .meta-section{background:var(--blue-light)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .totals-total{background:var(--orange-light)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:.55in}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <div class="toolbar-title">🏥 Invoice Generator — Millennium Home Visiting Nurses</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn" onclick="resetForm()">↺ New Invoice</button>
+    <button class="btn btn-primary" onclick="window.print()">⬇ Download PDF</button>
+  </div>
+</div>
+
+<div class="invoice">
+
+  <!-- Header -->
+  <div class="inv-header">
+    <div class="logo-side">
+      <img src="https://www.myrnvisits.com/logo.png" alt="Millennium Home Visiting Nurses LLC" style="height:90px;width:auto;object-fit:contain;flex-shrink:0"/>
+      <div id="company-text-block">
+        <div style="font-size:17px;font-weight:800;color:var(--blue);line-height:1.2">Millennium Home<br><span style="color:var(--orange);font-size:13px;letter-spacing:1.5px;font-weight:800">VISITING NURSES LLC</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8">
+          8903 Hempstead Ave., Bethesda, MD 20817<br>
+          3247 Eleanors Garden Way, Woodbine, MD 21797<br>
+          <span style="color:var(--blue);font-weight:600">(301) 355-0260</span> · mhvnrn@gmail.com
+        </div>
+      </div>
+    </div>
+    <div class="inv-right">
+      <div class="inv-word">INVOICE</div>
+      <div class="inv-num" id="inv-num-display">#INV-20260526-0000</div>
+    </div>
+  </div>
+
+  <!-- Invoice Details + Bill To -->
+  <div class="meta-section">
+    <div>
+      <div class="section-label">Invoice details</div>
+      <div class="two-col">
+        <div class="field">
+          <label>Invoice date</label>
+          <input type="date" id="inv-date"/>
+        </div>
+        <div class="field">
+          <label>Due date</label>
+          <input type="date" id="due-date"/>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Bill to</div>
+      <div class="field"><input placeholder="Client / Patient name" id="bt-name"/></div>
+      <div class="field"><input placeholder="Address" id="bt-address"/></div>
+      <div class="field"><input placeholder="City, State, ZIP" id="bt-city"/></div>
+      <div class="two-col">
+        <div class="field"><input placeholder="Email" id="bt-email"/></div>
+        <div class="field"><input placeholder="Phone" id="bt-phone"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Line Items -->
+  <div class="items-section">
+    <div class="section-label">Services &amp; items</div>
+    <div class="items-head">
+      <span>Description</span>
+      <span>Amount (USD)</span>
+      <span></span>
+    </div>
+    <div id="items-container"></div>
+    <button class="add-btn no-print" onclick="addItem()">+ Add line item</button>
+    <div class="totals">
+      <div class="totals-box">
+        <div class="totals-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="totals-total">
+          <span class="lbl">Total due</span>
+          <span class="amt" id="total-display">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="notes-section">
+    <div class="field">
+      <label>Notes / payment instructions</label>
+      <textarea id="notes" rows="3" placeholder="e.g. We accept Private Pay, Long Term Insurance, BlueCross BlueShield, all major credit cards, Venmo, Zelle, and Cash App. Thank you for trusting Millennium Home Visiting Nurses LLC!"></textarea>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="inv-footer">
+    <span>Thank you for choosing Millennium Home Visiting Nurses LLC · (301) 355-0260 · mhvnrn@gmail.com</span>
+  </div>
+
+</div>
+
+<script>
+let itemCounter = 0;
+
+function genInvNum() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  const r = String(Math.floor(1000 + Math.random()*9000));
+  return `INV-${y}${m}${day}-${r}`;
+}
+
+function fmt(n) {
+  return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0);
+}
+
+function recalc() {
+  let total = 0;
+  document.querySelectorAll('.item-amount').forEach(i => { total += parseFloat(i.value)||0; });
+  document.getElementById('subtotal').textContent = fmt(total);
+  document.getElementById('total-display').textContent = fmt(total);
+}
+
+function addItem() {
+  const id = ++itemCounter;
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.id = `row-${id}`;
+  row.innerHTML = `
+    <input type="text" placeholder="Description of service" class="item-desc"/>
+    <input type="number" min="0" step="0.01" placeholder="0.00" class="item-amount" oninput="recalc()"/>
+    <button class="remove-btn no-print" onclick="removeItem(${id})" title="Remove">×</button>
+  `;
+  document.getElementById('items-container').appendChild(row);
+  updateRemoveBtns();
+  recalc();
+}
+
+function removeItem(id) {
+  const row = document.getElementById(`row-${id}`);
+  if(row) row.remove();
+  updateRemoveBtns();
+  recalc();
+}
+
+function updateRemoveBtns() {
+  const rows = document.querySelectorAll('.item-row');
+  rows.forEach(r => {
+    const b = r.querySelector('.remove-btn');
+    if(b) b.disabled = rows.length === 1;
+  });
+}
+
+function loadLogo(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('logo-img');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('logo-label').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetForm() {
+  document.getElementById('inv-num-display').textContent = '#' + genInvNum();
+  document.getElementById('inv-date').value = new Date().toISOString().slice(0,10);
+  document.getElementById('due-date').value = '';
+  ['bt-name','bt-address','bt-city','bt-email','bt-phone','notes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('items-container').innerHTML = '';
+  itemCounter = 0;
+  addItem();
+
+}
+
+document.getElementById('inv-num-display').textContent = '#' + genInvNum();
+document.getElementById('inv-date').value = new Date().toISOString().slice(0,10);
+addItem();
+</script>
+</body>
+</html>
